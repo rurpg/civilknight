@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CivilKnight 3D FEM - 무료 구조해석 프로그램 / Free Structural Analysis</title>
+<meta name="description" content="CivilKnight 3D FEM: free 3D structural analysis for building and civil engineers (Windows). 건축·토목 구조 엔지니어를 위한 무료 3D 구조해석 프로그램. Under active development.">
+<style>
+  :root{--navy:#12303f;--accent:#e08a00;--bg:#f6f8fa;--card:#fff;--line:#dfe5ea;--txt:#1d2a33;--mut:#5b6b77}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI","Malgun Gothic",system-ui,sans-serif;color:var(--txt);background:var(--bg);line-height:1.65}
+  header{background:var(--navy);color:#fff;padding:28px 20px 22px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px}
+  header .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  header img{width:72px;height:72px;background:#fff;border-radius:8px;padding:4px}
+  h1{margin:0;font-size:1.7rem} header p{margin:.2rem 0 0;color:#cfe0ea}
+  .lang{margin-left:auto;display:flex;gap:6px}
+  .lang button{border:1px solid #6b8a9a;background:transparent;color:#fff;padding:5px 12px;border-radius:14px;cursor:pointer}
+  .lang button.on{background:#fff;color:var(--navy);font-weight:600}
+  .beta{background:#fff4dc;border-bottom:2px solid var(--accent);padding:12px 0;font-size:.97rem}
+  main{padding:22px 0 50px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:16px 0}
+  h2{margin:.1rem 0 .6rem;font-size:1.25rem;color:var(--navy)}
+  ul{margin:.3rem 0 .3rem 1.1rem;padding:0} li{margin:.2rem 0}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:8px;margin:6px 8px 6px 0}
+  .btn.alt{background:var(--navy)}
+  .note{color:var(--mut);font-size:.92rem}
+  table{border-collapse:collapse;width:100%;font-size:.95rem} td,th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top} th{background:#eef3f6}
+  footer{color:var(--mut);font-size:.88rem;padding:10px 0 40px}
+  [data-l]{display:none} body.ko [data-l="ko"], body.en [data-l="en"]{display:block}
+  body.ko span[data-l="ko"], body.en span[data-l="en"]{display:inline}
+  body.ko li[data-l="ko"], body.en li[data-l="en"]{display:list-item}
+  code{background:#eef3f6;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body class="ko">
+<header>
+  <div class="wrap">
+    <img src="CK_256.png" alt="CK 3D">
+    <div>
+      <h1>CivilKnight 3D FEM</h1>
+      <p data-l="ko">건축·토목 구조 엔지니어를 위한 무료 3D 구조해석 프로그램 (Windows)</p>
+      <p data-l="en">A free 3D structural analysis program for building and civil engineers (Windows)</p>
+    </div>
+    <div class="lang"><button id="bko" class="on" onclick="setLang('ko')">한국어</button><button id="ben" onclick="setLang('en')">English</button></div>
+  </div>
+</header>
+
+<div class="beta"><div class="wrap">
+  <div data-l="ko"><b>⚠ 개발 중인 프로그램입니다.</b> 아직 완성된 정식 버전이 아니며, 기능이 계속 추가·수정되고 있습니다. 일부 기능은 검증이 덜 되었을 수 있고, 업데이트마다 동작이나 결과가 바뀔 수 있습니다. <b>해석 결과는 반드시 사용자가 직접 검토</b>하고, 실제 설계·시공의 근거로 쓰기 전에 독립적으로 확인하세요.</div>
+  <div data-l="en"><b>⚠ Work in progress.</b> This is not a finished release: features are still being added and changed, some parts are less tested than others, and behaviour or results may change between updates. <b>You are responsible for checking every result</b> and for verifying it independently before relying on it for real design or construction.</div>
+</div></div>
+
+<main><div class="wrap">
+
+<section>
+  <h2 data-l="ko">다운로드</h2><h2 data-l="en">Download</h2>
+  <p>
+    <a class="btn" href="DOWNLOAD_URL" id="dl">⬇ <span data-l="ko">설치 파일 받기 (Windows, 약 19 MB)</span><span data-l="en">Download installer (Windows, ~19 MB)</span></a>
+    <a class="btn alt" href="MANUAL_URL"><span data-l="ko">사용설명서</span><span data-l="en">User manual</span></a>
+  </p>
+  <p class="note" data-l="ko">현재 버전: <b>1.0.0.17</b> (2026-12-11) · 무료 · 광고 없음(설정에서 켜고 끌 수 있는 작은 하단 배너만 있습니다)</p>
+  <p class="note" data-l="en">Current version: <b>1.0.0.17</b> (2026-12-11) · Free · no ads (only a small bottom banner that you can switch off in Settings)</p>
+  <ul>
+    <li data-l="ko"><b>필요 사양</b>: Windows 10/11 64비트, <a href="https://dotnet.microsoft.com/download/dotnet/8.0">.NET 8 Desktop Runtime (x64)</a>. 큰 모델은 메모리(16 GB 이상 권장)와 시간이 많이 듭니다.</li>
+    <li data-l="en"><b>Requirements</b>: Windows 10/11 64-bit and the <a href="https://dotnet.microsoft.com/download/dotnet/8.0">.NET 8 Desktop Runtime (x64)</a>. Large models need a lot of memory (16 GB+ recommended) and time.</li>
+    <li data-l="ko"><b>"Windows의 PC 보호" 경고</b>가 뜰 수 있습니다. 아직 코드 서명을 하지 않은 프로그램이기 때문입니다. 직접 만든 파일이 맞는지 이 페이지에서 받았는지 확인한 뒤 "추가 정보 → 실행"을 선택하세요.</li>
+    <li data-l="en">Windows may show a <b>"Windows protected your PC"</b> warning because the installer is not code-signed yet. If you downloaded it from this page, choose "More info → Run anyway".</li>
+  </ul>
+</section>
+
+<section>
+  <h2 data-l="ko">어떤 프로그램인가요?</h2><h2 data-l="en">What is it?</h2>
+  <p data-l="ko">3차원 유한요소 구조해석을 한 프로그램에서 모델링 → 해석 → 결과 → 설계 검토 → 계산서/도면 출력까지 이어서 할 수 있게 만든 프로그램입니다. 광고 대신 사용자의 자발적인 후원으로 운영합니다.</p>
+  <p data-l="en">One program for 3D finite-element structural analysis, from modelling and analysis to results, design checks and report/drawing output. It is funded by voluntary donations instead of ads.</p>
+  <ul>
+    <li data-l="ko">정적·고유치·응답스펙트럼·시간이력·비선형(기하/재료)·시공단계 해석</li>
+    <li data-l="en">Static, modal, response-spectrum, time-history, nonlinear (geometric/material) and construction-stage analysis</li>
+    <li data-l="ko">보·트러스·판·솔리드·케이블 요소, 이동하중과 영향선, PSC 텐던, 교량(사장교·현수교·FCM 등) 도구</li>
+    <li data-l="en">Beam, truss, plate, solid and cable elements, moving loads and influence lines, PSC tendons, bridge tools (cable-stayed, suspension, FCM, …)</li>
+    <li data-l="ko">강재·철근콘크리트 설계 검토, 계산서(Word)와 도면(DXF)·IFC 출력</li>
+    <li data-l="en">Steel and reinforced-concrete design checks, calculation report (Word), drawings (DXF) and IFC output</li>
+    <li data-l="ko">Midas(MCT) 파일 가져오기, 풍력발전기·풍동·충돌·다물체 등 특수 해석(성숙도는 기능마다 다릅니다)</li>
+    <li data-l="en">Midas (MCT) file import and special analyses such as wind turbines, wind tunnel, impact and multibody (maturity varies by feature)</li>
+    <li data-l="ko">처음 쓰는 분을 위한 단계별 튜토리얼(손가락 안내)과 AI 명령어 스튜디오</li>
+    <li data-l="en">A step-by-step tutorial (with a pointing finger) for first-time users and an AI command studio</li>
+  </ul>
+  <p class="note" data-l="ko">엔진에는 해석해와 비교하는 자동 검증 항목이 3,000개 이상 있지만, 이것이 모든 모델에서 결과가 맞다는 보증은 아닙니다.</p>
+  <p class="note" data-l="en">The engine has more than 3,000 automated checks against closed-form solutions, but that is not a guarantee that results are correct for every model.</p>
+</section>
+
+<section>
+  <h2 data-l="ko">앞으로의 계획 / 업데이트</h2><h2 data-l="en">Roadmap and updates</h2>
+  <p data-l="ko">계속 개발 중이며 새 버전은 이 페이지에 올립니다. 지금은 <b>자동 업데이트가 없습니다.</b> 새 버전이 나오면 설치 파일을 다시 받아 설치하면 기존 설치 위에 덮어 업데이트됩니다(작성한 모델 파일은 지워지지 않습니다). 아래 "변경 내역"에서 바뀐 점을 확인하세요.</p>
+  <p data-l="en">Development is ongoing and new versions are posted on this page. There is <b>no automatic update yet</b>: when a new version appears, download and run the new installer; it updates the existing installation in place (your model files are not touched). See the changelog below.</p>
+  <ul>
+    <li data-l="ko">진행 중: 기능별 검증 확대, 예제 보강, 사용설명서 보완, 안정성 개선</li>
+    <li data-l="en">In progress: broader verification per feature, more examples, a more complete manual, stability fixes</li>
+    <li data-l="ko">버그나 이상한 결과를 발견하면 아래 연락처로 알려 주세요. 재현할 수 있는 모델 파일이 가장 도움이 됩니다.</li>
+    <li data-l="en">If you find a bug or a suspicious result, please tell us (contact below). A model file that reproduces it helps most.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 data-l="ko">변경 내역</h2><h2 data-l="en">Changelog</h2>
+  <div data-l="ko"><table>
+    <tr><th>버전</th><th>날짜</th><th>내용</th></tr>
+    <tr><td>1.0.0.17</td><td>2026-12-11</td><td>첫 공개 베타. 단계별 튜토리얼, 사용설명서, 후원 링크, 해석 결과 책임 안내 추가.</td></tr>
+  </table></div>
+  <div data-l="en"><table>
+    <tr><th>Version</th><th>Date</th><th>Notes</th></tr>
+    <tr><td>1.0.0.17</td><td>2026-12-11</td><td>First public beta: step-by-step tutorial, user manual, support link, responsibility notice for analysis results.</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2 data-l="ko">후원 / 연락</h2><h2 data-l="en">Support and contact</h2>
+  <p data-l="ko">이 프로그램은 무료입니다. 도움이 되었다면 개발을 후원해 주세요. 후원은 자발적이며 후원 여부와 관계없이 모든 기능을 똑같이 쓸 수 있습니다.</p>
+  <p data-l="en">The program is free. If it helps you, you can support development. Donations are voluntary and every feature stays available either way.</p>
+  <p><a class="btn" href="https://buymeacoffee.com/civilknight">☕ Buy Me a Coffee</a></p>
+  <p class="note" data-l="ko">문의·버그 신고: <b>[연락처를 여기에 적으세요]</b></p>
+  <p class="note" data-l="en">Questions and bug reports: <b>[add your contact here]</b></p>
+</section>
+
+<section>
+  <h2 data-l="ko">약관과 안내</h2><h2 data-l="en">Terms and notices</h2>
+  <ul>
+    <li data-l="ko">이 프로그램은 "있는 그대로" 제공되며, <b>해석 결과의 책임은 사용자에게 있습니다.</b> 설치 시 사용권 계약(EULA)과 경고문에 동의해야 합니다.</li>
+    <li data-l="en">The software is provided "as is". <b>You are responsible for the analysis results.</b> You must accept the license agreement (EULA) and the warning notice during installation.</li>
+    <li data-l="ko">예제 모델은 대표 제원, 공개 자료, 가정값으로 만든 교육·시연용이며 실제 제품·구조물과 무관합니다. 설계 근거로 쓰지 마세요.</li>
+    <li data-l="en">Example models are educational demonstrations built from representative or public data and assumed values; they are unrelated to any real product or structure. Do not use them as design basis.</li>
+    <li data-l="ko">Midas, LUSAS 등 제품명은 각 소유자의 상표이며 파일 형식 호환을 설명하기 위해서만 사용했습니다. 해당 회사와 관련이 없습니다.</li>
+    <li data-l="en">Midas, LUSAS and other product names are trademarks of their owners, used only to describe file-format compatibility; this project is not affiliated with them.</li>
+  </ul>
+</section>
+
+<footer>© CivilKnight · <span data-l="ko">이 페이지는 프로그램이 업데이트될 때마다 갱신됩니다.</span><span data-l="en">This page is updated whenever the program is updated.</span></footer>
+</div></main>
+
+<script>
+function setLang(l){document.body.className=l;document.documentElement.lang=l;
+  document.getElementById('bko').className=l==='ko'?'on':'';document.getElementById('ben').className=l==='en'?'on':'';
+  try{localStorage.setItem('ck_lang',l)}catch(e){}}
+(function(){var l;try{l=localStorage.getItem('ck_lang')}catch(e){}
+  if(!l){l=(navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en'}
+  setLang(l)})();
+</script>
+</body>
+</html>
