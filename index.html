@@ -28,7 +28,7 @@
   table{border-collapse:collapse;width:100%;font-size:.95rem} td,th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top} th{background:#eef3f6}
   footer{color:var(--mut);font-size:.88rem;padding:10px 0 40px}
   [data-l]{display:none} body.ko [data-l="ko"], body.en [data-l="en"]{display:block}
-  body.ko span[data-l="ko"], body.en span[data-l="en"]{display:inline}
+  body.ko span[data-l="ko"], body.en span[data-l="en"], body.ko a[data-l="ko"], body.en a[data-l="en"]{display:inline-block}
   body.ko li[data-l="ko"], body.en li[data-l="en"]{display:list-item}
   code{background:#eef3f6;padding:1px 5px;border-radius:4px}
 </style>
@@ -56,8 +56,8 @@
 <section>
   <h2 data-l="ko">다운로드</h2><h2 data-l="en">Download</h2>
   <p>
-    <a class="btn" href="DOWNLOAD_URL" id="dl">⬇ <span data-l="ko">설치 파일 받기 (Windows, 약 19 MB)</span><span data-l="en">Download installer (Windows, ~19 MB)</span></a>
-    <a class="btn alt" href="MANUAL_URL"><span data-l="ko">사용설명서</span><span data-l="en">User manual</span></a>
+    <a class="btn" href="https://github.com/rurpg/civilknight/releases/download/v1.0.0.17/CivilKnight3DFEM-Setup-1.0.0.17.exe" id="dl">⬇ <span data-l="ko">설치 파일 받기 (Windows, 약 19 MB)</span><span data-l="en">Download installer (Windows, ~19 MB)</span></a>
+    <a class="btn alt" href="manual_ko.html" data-l="ko">사용설명서</a><a class="btn alt" href="manual_en.html" data-l="en">User manual</a>
   </p>
   <p class="note" data-l="ko">현재 버전: <b>1.0.0.17</b> (2026-12-11) · 무료 · 광고 없음(설정에서 켜고 끌 수 있는 작은 하단 배너만 있습니다)</p>
   <p class="note" data-l="en">Current version: <b>1.0.0.17</b> (2026-12-11) · Free · no ads (only a small bottom banner that you can switch off in Settings)</p>
@@ -118,8 +118,8 @@
   <p data-l="ko">이 프로그램은 무료입니다. 도움이 되었다면 개발을 후원해 주세요. 후원은 자발적이며 후원 여부와 관계없이 모든 기능을 똑같이 쓸 수 있습니다.</p>
   <p data-l="en">The program is free. If it helps you, you can support development. Donations are voluntary and every feature stays available either way.</p>
   <p><a class="btn" href="https://buymeacoffee.com/civilknight">☕ Buy Me a Coffee</a></p>
-  <p class="note" data-l="ko">문의·버그 신고: <b>[연락처를 여기에 적으세요]</b></p>
-  <p class="note" data-l="en">Questions and bug reports: <b>[add your contact here]</b></p>
+  <p class="note" data-l="ko">문의·버그 신고: <b class="ckmail">sadwoo (at) naver.com</b></p>
+  <p class="note" data-l="en">Questions and bug reports: <b class="ckmail">sadwoo (at) naver.com</b></p>
 </section>
 
 <section>
@@ -144,6 +144,12 @@ function setLang(l){document.body.className=l;document.documentElement.lang=l;
 (function(){var l;try{l=localStorage.getItem('ck_lang')}catch(e){}
   if(!l){l=(navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en'}
   setLang(l)})();
+</script>
+<script>
+// 이메일 주소를 글자 그대로 적지 않고 열 때 조립한다(스팸 수집 프로그램 완화용)
+(function(){var u=['sad','woo'].join(''),d=['na','ver','.com'].join(''),m=u+'@'+d;
+  var e=document.querySelectorAll('.ckmail');
+  for(var i=0;i<e.length;i++){e[i].innerHTML='<a href="mailto:'+m+'">'+m+'</a>';}})();
 </script>
 </body>
 </html>
