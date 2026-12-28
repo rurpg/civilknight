@@ -31,6 +31,9 @@
   body.ko span[data-l="ko"], body.en span[data-l="en"], body.ko a[data-l="ko"], body.en a[data-l="en"]{display:inline-block}
   body.ko li[data-l="ko"], body.en li[data-l="en"]{display:list-item}
   code{background:#eef3f6;padding:1px 5px;border-radius:4px}
+  .games{font-size:.86rem;margin:14px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+  .games a,.support a{color:var(--mut)}
+  .support{font-size:.82rem;margin-top:6px}
 </style>
 </head>
 <body class="ko">
@@ -71,8 +74,8 @@
 
 <section>
   <h2 data-l="ko">어떤 프로그램인가요?</h2><h2 data-l="en">What is it?</h2>
-  <p data-l="ko">3차원 유한요소 구조해석을 한 프로그램에서 모델링 → 해석 → 결과 → 설계 검토 → 계산서/도면 출력까지 이어서 할 수 있게 만든 프로그램입니다. 광고 대신 사용자의 자발적인 후원으로 운영합니다.</p>
-  <p data-l="en">One program for 3D finite-element structural analysis, from modelling and analysis to results, design checks and report/drawing output. It is funded by voluntary donations instead of ads.</p>
+  <p data-l="ko">3차원 유한요소 구조해석을 한 프로그램에서 모델링 → 해석 → 결과 → 설계 검토 → 계산서/도면 출력까지 이어서 할 수 있게 만든 프로그램입니다. 개발자가 만든 다른 앱도 소개합니다.</p>
+  <p data-l="en">One program for 3D finite-element structural analysis, from modelling and analysis to results, design checks and report/drawing output. We also introduce other apps by the same developer.</p>
   <ul>
     <li data-l="ko">정적·고유치·응답스펙트럼·시간이력·비선형(기하/재료)·시공단계 해석</li>
     <li data-l="en">Static, modal, response-spectrum, time-history, nonlinear (geometric/material) and construction-stage analysis</li>
@@ -87,6 +90,23 @@
   </ul>
   <p class="note" data-l="ko">엔진에는 해석해와 비교하는 자동 검증 항목이 3,000개 이상 있지만, 이것이 모든 모델에서 결과가 맞다는 보증은 아닙니다.</p>
   <p class="note" data-l="en">The engine has more than 3,000 automated checks against closed-form solutions, but that is not a guarantee that results are correct for every model.</p>
+</section>
+
+<section id="apps">
+  <h2 data-l="ko">개발자가 만든 다른 앱</h2><h2 data-l="en">Other apps by the developer</h2>
+  <p data-l="ko">구조 관련 Android 앱입니다.</p>
+  <p data-l="en">Android apps for structural engineering.</p>
+  <ul>
+    <li><a href="https://play.google.com/store/apps/details?id=com.civilknight.structuralanalysis">CK SA - Structural Analysis</a></li>
+    <li><a href="https://play.google.com/store/apps/details?id=com.civilknight.koreandrs"><span data-l="ko">설계응답스펙트럼</span><span data-l="en">Design Response Spectrum</span></a></li>
+    <li><a href="https://play.google.com/store/apps/details?id=com.civilknight.rcbeam"><span data-l="ko">철근콘크리트 보</span><span data-l="en">RC Beam</span></a></li>
+    <li><span data-l="ko">PM상관도 <span class="note">(링크 준비 중)</span></span><span data-l="en">P-M Interaction Diagram <span class="note">(link coming soon)</span></span></li>
+    <li><span data-l="ko">부재력도 <span class="note">(링크 준비 중)</span></span><span data-l="en">Member Force Diagram <span class="note">(link coming soon)</span></span></li>
+    <li><a href="https://play.google.com/store/apps/details?id=com.civilknight.sectionalforces">sectionalforces</a></li>
+    <li><a href="https://play.google.com/store/apps/details?id=com.civilknight.artificialseismicwave"><span data-l="ko">인공지진파</span><span data-l="en">Artificial Seismic Wave</span></a></li>
+  </ul>
+  <p class="note games" data-l="ko">개발자의 다른 작품: <a href="https://play.google.com/store/apps/details?id=com.indie.mymmorpg">RU RPG - 파티 사냥 MMORPG</a> (<a href="https://rurpg.github.io/">PC 다운로드</a>) · <a href="https://play.google.com/store/apps/details?id=com.parts.mmorpg">Parts: Robot Build MMORPG</a></p>
+  <p class="note games" data-l="en">Other works by the developer: <a href="https://play.google.com/store/apps/details?id=com.indie.mymmorpg">RU RPG - Party Hunting MMORPG</a> (<a href="https://rurpg.github.io/">PC download</a>) · <a href="https://play.google.com/store/apps/details?id=com.parts.mmorpg">Parts: Robot Build MMORPG</a></p>
 </section>
 
 <section>
@@ -114,10 +134,7 @@
 </section>
 
 <section>
-  <h2 data-l="ko">후원 / 연락</h2><h2 data-l="en">Support and contact</h2>
-  <p data-l="ko">이 프로그램은 무료입니다. 도움이 되었다면 개발을 후원해 주세요. 후원은 자발적이며 후원 여부와 관계없이 모든 기능을 똑같이 쓸 수 있습니다.</p>
-  <p data-l="en">The program is free. If it helps you, you can support development. Donations are voluntary and every feature stays available either way.</p>
-  <p><a class="btn" href="https://buymeacoffee.com/civilknight">☕ Buy Me a Coffee</a></p>
+  <h2 data-l="ko">연락</h2><h2 data-l="en">Contact</h2>
   <p class="note" data-l="ko">문의·버그 신고: <b class="ckmail">sadwoo (at) naver.com</b></p>
   <p class="note" data-l="en">Questions and bug reports: <b class="ckmail">sadwoo (at) naver.com</b></p>
 </section>
@@ -134,7 +151,10 @@
   </ul>
 </section>
 
-<footer>© CivilKnight · <span data-l="ko">이 페이지는 프로그램이 업데이트될 때마다 갱신됩니다.</span><span data-l="en">This page is updated whenever the program is updated.</span></footer>
+<footer>© CivilKnight · <span data-l="ko">이 페이지는 프로그램이 업데이트될 때마다 갱신됩니다.</span><span data-l="en">This page is updated whenever the program is updated.</span>
+  <div class="support" data-l="ko">후원(선택): <a href="https://buymeacoffee.com/civilknight">Buy Me a Coffee</a> · 후원 여부와 관계없이 모든 기능을 똑같이 쓸 수 있습니다.</div>
+  <div class="support" data-l="en">Support (optional): <a href="https://buymeacoffee.com/civilknight">Buy Me a Coffee</a> · Every feature works the same whether or not you donate.</div></footer>
+
 </div></main>
 
 <script>
